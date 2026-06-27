@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>План развития Миры</title>
+
+<!--
+==================================================================================
+  ПЛАН РАЗВИТИЯ МИРЫ — один файл, без сервера, работает офлайн.
+  Сведён из отчётов (см. папку source-reports/). Возраст: ~2 года 7 месяцев.
+  Дизайн навеян слайд-колодами Playbook/Blueprint и PNG-инфографикой.
+
+  КАК ПОЛЬЗОВАТЬСЯ:
+    • Открой файл в браузере (двойной клик) или по ссылке GitHub Pages.
+    • На телефоне: открой ссылку → меню браузера → «Добавить на экран Домой».
+    • Печать постера A4 на стену: Ctrl/Cmd + P (всё раскроется автоматически).
+
+  КАК ПОПОЛНЯТЬ (не нужно «программировать»):
+    • Найди нужный блок и СКОПИРУЙ соседний по образцу, поменяв текст/ссылку.
+      Каждый список помечен комментарием «КАК ДОБАВИТЬ».
+    • Ссылка: <a href="https://адрес" target="_blank" rel="noopener">текст</a>
+    • ВАЖНО: недельная СЕТКА (обзор сверху) и подробные КАРТОЧКИ ДНЕЙ — это
+      два отдельных места. Меняешь день — поправь оба (они помечены).
+==================================================================================
+-->
+
+<style>
+  :root{
+    --bg:#efe4d2; --bg2:#f5ecdd; --card:#fdf8ef; --ink:#3a3025; --muted:#8d8170;
+    --line:#e3d6c0; --accent:#b9682f; --accent-soft:#f2e2cf;
+    /* 5 векторов — земляная палитра как в Playbook */
+    --t-read:#b5573b;  --t-eng:#4f7a96;  --t-poem:#c08a3e;  --t-play:#7d8c54;  --t-art:#94688f;
+    /* цвет на каждый день */
+    --d-pn:#b5573b; --d-vt:#4f7a96; --d-sr:#7d8c54; --d-ch:#c08a3e; --d-pt:#94688f; --d-sb:#c2733e; --d-vs:#5a8a7d;
+    --screen:#c0492f;
+    --radius:18px;
+    font-synthesis:none;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink);
+    background:var(--bg);
+    background-image:radial-gradient(var(--bg2) 1.4px, transparent 1.4px);
+    background-size:22px 22px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55; font-size:17px; padding-bottom:64px;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:0 16px}
+
+  /* ---------- Header ---------- */
+  header.top{
+    position:relative; overflow:hidden; color:#fff;
+    background:linear-gradient(150deg,#c2733e,#a9542a 70%);
+    padding:30px 0 26px; border-radius:0 0 30px 30px; margin-bottom:10px;
+    box-shadow:0 8px 24px rgba(140,74,30,.18);
+  }
+  header.top .deco{position:absolute; opacity:.22; font-size:30px; pointer-events:none}
+  header.top h1{margin:0 0 5px; font-size:28px; letter-spacing:.2px}
+  header.top .sub{opacity:.95; font-size:15px; max-width:60ch}
+  header.top .pills{margin-top:14px; display:flex; gap:8px; flex-wrap:wrap}
+  header.top .age{background:rgba(255,255,255,.95); color:#a9542a; font-weight:800;
+    padding:6px 15px; border-radius:999px; font-size:14px}
+  header.top .today-pill{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.4);
+    color:#fff; padding:6px 14px; border-radius:999px; font-size:14px; font-weight:600;
+    cursor:pointer; text-decoration:none}
+
+  /* ---------- Sticky nav ---------- */
+  nav.bar{position:sticky; top:0; z-index:30; background:rgba(239,228,210,.93);
+    backdrop-filter:saturate(1.4) blur(8px); border-bottom:1px solid var(--line);
+    margin:0 -16px 18px; padding:9px 16px; overflow-x:auto; white-space:nowrap}
+  nav.bar a{display:inline-block; color:var(--ink); text-decoration:none; font-size:13.5px;
+    font-weight:700; padding:5px 12px; border-radius:999px; background:var(--card);
+    border:1px solid var(--line); margin-right:6px}
+  nav.bar a:active{background:var(--accent-soft)}
+
+  h2.section{font-size:21px; margin:34px 0 12px; display:flex; align-items:center; gap:9px; scroll-margin-top:60px}
+  h2.section .dot{font-size:23px}
+  .lead{margin:-4px 0 8px; color:var(--muted); font-size:14.5px}
+
+  .controls{display:flex; gap:8px; margin:8px 0 4px; flex-wrap:wrap}
+  .btn{border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer;
+    padding:7px 13px; border-radius:999px; font-size:13.5px; font-weight:700}
+  .btn:active{background:var(--accent-soft)}
+
+  /* ---------- 5 векторов: карточки ---------- */
+  .pillars{display:grid; grid-template-columns:repeat(5,1fr); gap:10px}
+  .pillar{background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:14px 12px; text-align:center; border-top:4px solid var(--pc)}
+  .pillar .ic{width:48px; height:48px; border-radius:50%; display:grid; place-items:center;
+    margin:0 auto 8px; font-size:24px; background:var(--ps)}
+  .pillar b{display:block; font-size:14.5px; line-height:1.25; margin-bottom:4px}
+  .pillar span{font-size:12.5px; color:var(--muted); line-height:1.35}
+  @media(max-width:680px){ .pillars{grid-template-columns:repeat(2,1fr)} }
+
+  /* ---------- Недельная сетка (обзор, десктоп) ---------- */
+  .weekgrid{display:none}
+  @media(min-width:860px){
+    .weekgrid{display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin:8px 0 6px}
+  }
+  .wd{display:flex; flex-direction:column; gap:6px; text-decoration:none; color:var(--ink);
+    background:var(--card); border:1px solid var(--line); border-radius:14px; padding:8px;
+    border-top:4px solid var(--dc)}
+  .wd:hover{box-shadow:0 4px 12px rgba(140,74,30,.1)}
+  .wd .wd-h{font-weight:800; font-size:14px}
+  .wd .wd-sub{font-size:10.5px; color:var(--muted); min-height:24px; line-height:1.25}
+  .wd.today{box-shadow:0 0 0 2px var(--dc)}
+  .chip{font-size:10.5px; font-weight:700; color:#fff; padding:3px 7px; border-radius:7px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+  /* ---------- Карточки дней (details) ---------- */
+  details{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    margin:10px 0; overflow:hidden}
+  details summary{list-style:none; cursor:pointer; padding:15px 16px; font-weight:800; font-size:17px;
+    display:flex; align-items:center; gap:11px; user-select:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary .chev{margin-left:auto; color:var(--muted); transition:transform .18s; font-size:14px}
+  details[open] > summary .chev{transform:rotate(90deg)}
+  details summary:hover{background:#fbf4e8}
+  details.day{border-left:6px solid var(--dc); scroll-margin-top:58px}
+  details.day > summary .pin{width:13px;height:13px;border-radius:50%;background:var(--dc);flex:0 0 auto}
+  details.day .daysub{display:block; font-weight:500; font-size:13px; color:var(--muted); margin-top:1px}
+  details.day.today{box-shadow:0 0 0 2px var(--dc)}
+  .badge-today{background:var(--dc,var(--accent)); color:#fff; font-size:11px; font-weight:800;
+    padding:2px 8px; border-radius:999px; letter-spacing:.3px}
+
+  .inner{padding:2px 16px 14px}
+
+  /* активность */
+  .act{border-top:1px dashed var(--line); padding:13px 0}
+  .act:first-child{border-top:none}
+  .act .h{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-bottom:5px}
+  .act .name{font-weight:800; font-size:16px}
+  .act .track{font-size:11.5px; font-weight:800; padding:3px 10px; border-radius:999px; color:#fff}
+  .tr-read{background:var(--t-read)} .tr-eng{background:var(--t-eng)}
+  .tr-poem{background:var(--t-poem)} .tr-play{background:var(--t-play)} .tr-art{background:var(--t-art)}
+  .act p{margin:6px 0}
+  .meta{font-size:14.5px; margin:5px 0; color:#5d5345}
+  .meta b{color:var(--ink)}
+  .alt{background:#f1f3ea; border-left:3px solid var(--t-play); padding:8px 11px; border-radius:8px; margin:8px 0; font-size:14.5px}
+  .noscreen{background:#e9f1ec; border-left:3px solid var(--t-eng); padding:8px 11px; border-radius:8px; margin:8px 0; font-size:14.5px}
+  .why{background:var(--accent-soft); border-radius:10px; padding:9px 13px; margin-top:12px; font-size:14px; color:#6a4a30}
+  a{color:var(--t-eng); text-decoration:none; border-bottom:1px solid rgba(79,122,150,.4)}
+  a:active{color:var(--accent)}
+  .screen-badge{background:var(--screen); color:#fff; font-size:11px; font-weight:800;
+    padding:2px 8px; border-radius:999px; letter-spacing:.3px; white-space:nowrap}
+
+  /* круглый таймер-бейдж (мини-часы) */
+  .clock{position:relative; width:54px; height:54px; border-radius:50%; margin-left:auto;
+    background:conic-gradient(var(--ring,#b5573b) var(--p,60%), #e8dcc6 0);
+    display:grid; place-items:center; flex:0 0 auto}
+  .clock::before{content:""; position:absolute; inset:4px; border-radius:50%; background:var(--card)}
+  .clock b{position:relative; font-size:12px; font-weight:800; line-height:1; color:var(--ink)}
+  .clock i{position:relative; font-size:8.5px; font-style:normal; color:var(--muted); letter-spacing:.3px; margin-top:1px}
+
+  /* ---------- ритуалы ---------- */
+  .ritual{background:linear-gradient(155deg,var(--card),#f7edda); border:1px solid var(--line);
+    border-radius:var(--radius); padding:15px 17px; margin:10px 0}
+  .ritual h3{margin:0 0 6px; font-size:16px}
+  .ritual p{margin:4px 0; font-size:15px}
+
+  /* ---------- экранное время: триада ---------- */
+  .triad{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:8px 0}
+  @media(max-width:680px){ .triad{grid-template-columns:1fr} }
+  .tcard{border-radius:14px; padding:13px 14px; border:1px solid var(--line); background:var(--card)}
+  .tcard.bad{border-top:5px solid #c0492f} .tcard.warn{border-top:5px solid #d99a2b} .tcard.good{border-top:5px solid #5a8a55}
+  .tcard .tlbl{font-weight:800; font-size:14.5px; display:flex; align-items:center; gap:7px; margin-bottom:5px}
+  .tcard .dotc{width:11px;height:11px;border-radius:50%}
+  .tcard.bad .dotc{background:#c0492f} .tcard.warn .dotc{background:#d99a2b} .tcard.good .dotc{background:#5a8a55}
+  .tcard p{margin:0; font-size:13.5px; color:#5d5345}
+
+  /* ---------- стихи ---------- */
+  .poems{width:100%; border-collapse:collapse; font-size:15px; background:var(--card);
+    border:1px solid var(--line); border-radius:14px; overflow:hidden}
+  .poems td{border-bottom:1px solid var(--line); padding:9px 12px; vertical-align:top}
+  .poems tr:last-child td{border-bottom:none}
+  .poems td.wk{color:#fff; font-weight:800; white-space:nowrap; width:96px; background:var(--t-poem); text-align:center}
+  .poems tr.cur td{background:var(--accent-soft)}
+
+  ul.clean{margin:6px 0; padding-left:20px}
+  ul.clean li{margin:5px 0}
+  .note{background:#fdf2e4; border:1px solid #ecd9bd; border-radius:12px; padding:11px 14px; margin:9px 0; font-size:14.5px}
+  .note b{color:var(--accent)}
+
+  /* ---------- золотые правила ---------- */
+  .rules{background:linear-gradient(150deg,#f3e2c4,#efd9b3); border:1px solid #e6cfa3;
+    border-radius:var(--radius); padding:6px 18px}
+  .principle{display:flex; gap:13px; padding:12px 0; border-top:1px solid rgba(150,110,50,.18)}
+  .principle:first-child{border-top:none}
+  .principle .n{flex:0 0 30px; height:30px; border-radius:50%; background:#fff; color:var(--accent);
+    font-weight:900; display:flex; align-items:center; justify-content:center; font-size:15px; box-shadow:0 2px 6px rgba(140,74,30,.15)}
+  .principle div p{margin:0; font-size:15px}
+
+  footer{color:var(--muted); font-size:13px; text-align:center; margin:36px 0 10px}
+
+  /* ---------- Мобильные уточнения ---------- */
+  @media(max-width:560px){
+    .wrap{padding:0 13px}
+    header.top{padding:24px 0 22px}
+    header.top .deco{display:none}
+    header.top h1{font-size:23px}
+    header.top .sub{font-size:14px}
+    h2.section{font-size:19px}
+    body{font-size:16.5px}
+  }
+
+  /* ---------- PRINT A4 ---------- */
+  @media print{
+    body{background:#fff; font-size:11px; padding:0}
+    nav.bar,.controls,.top .today-pill,.btn{display:none !important}
+    header.top{background:none !important; color:#000; box-shadow:none; border-radius:0; padding:0 0 6px; border-bottom:2px solid #000; margin-bottom:8px}
+    header.top .deco{display:none} header.top h1{font-size:20px} header.top .age{background:#eee;color:#000}
+    .wrap{max-width:100%; padding:0}
+    .weekgrid{display:grid !important; grid-template-columns:repeat(7,1fr)}
+    /* печать = только раскрытый план по дням; остальное скрыто */
+    #vektory,#ritualy,#stihi,#ekran,#biblioteka,#pravila,#progress,#vnedrenie,#ogovorki,
+    .pillars,.ritual,.poems,.triad,.rules,.note,.lead,footer,
+    details.res,details.sec{display:none !important}
+    details{break-inside:avoid; border:1px solid #bbb; margin:5px 0}
+    details summary .chev{display:none}
+    a{color:#000; border:none} a[href]:after{content:""}
+    h2.section{font-size:14px; margin:12px 0 6px}
+    .clock{width:42px;height:42px}
+    .alt,.noscreen,.note,.ritual,.why,.rules,.tcard{background:#f4f0e8 !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="deco" style="top:10px; right:18px">✨</span>
+    <span class="deco" style="top:48px; right:80px; font-size:20px">⭐</span>
+    <span class="deco" style="bottom:14px; right:30px; font-size:22px">🌟</span>
+    <span class="deco" style="top:18px; left:-6px; font-size:22px">🧩</span>
+    <h1>🌿 План развития Миры</h1>
+    <div class="sub">Растём играя — система без давления, через игру, ритм и повторение</div>
+    <div class="pills">
+      <span class="age">Возраст: ~2 года 7 месяцев</span>
+      <a class="today-pill" id="today-pill" href="#nedelya">Сегодня: —</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="bar">
+    <a href="#vektory">Векторы</a>
+    <a href="#nedelya">Неделя</a>
+    <a href="#ritualy">Ритуалы</a>
+    <a href="#stihi">Стихи</a>
+    <a href="#ekran">Экран</a>
+    <a href="#biblioteka">Библиотека</a>
+    <a href="#pravila">Правила</a>
+    <a href="#progress">Прогресс</a>
+    <a href="#vnedrenie">Внедрение</a>
+    <a href="#ogovorki">Оговорки</a>
+  </nav>
+
+  <!-- ================= 5 ВЕКТОРОВ ================= -->
+  <h2 class="section" id="vektory"><span class="dot">🧭</span> Пять векторов развития</h2>
+  <div class="pillars">
+    <div class="pillar" style="--pc:var(--t-read); --ps:#f3ddd4"><div class="ic">📚</div><b>Чтение</b><span>Вслух, с обсуждением картинок. Любовь к книгам.</span></div>
+    <div class="pillar" style="--pc:var(--t-eng); --ps:#dbe7ee"><div class="ic">🇬🇧</div><b>Английский</b><span>Погружение через песни. Ядро — Ms&nbsp;Rachel.</span></div>
+    <div class="pillar" style="--pc:var(--t-poem); --ps:#f4e7cf"><div class="ic">🎵</div><b>Стихи и речь</b><span>Ритм, рифма, пальчиковые игры.</span></div>
+    <div class="pillar" style="--pc:var(--t-play); --ps:#e6ecd9"><div class="ic">🧩</div><b>Игра и сенсорика</b><span>Моторика, тактильный опыт, логика.</span></div>
+    <div class="pillar" style="--pc:var(--t-art); --ps:#ece1ee"><div class="ic">🎨</div><b>Творчество</b><span>Лепка, краски. Процесс, не результат.</span></div>
+  </div>
+
+  <!-- ================= НЕДЕЛЯ ================= -->
+  <h2 class="section" id="nedelya"><span class="dot">🗓️</span> Недельный план</h2>
+  <p class="lead">30–60 мин в день · 1–2 короткие активности (5–15 мин). Английский ~3 раза в неделю.</p>
+
+  <!-- ОБЗОР НЕДЕЛИ (десктоп). КАК МЕНЯТЬ: это краткие чипсы; подробности — в карточках дней ниже. Правь оба места. -->
+  <div class="weekgrid">
+    <a class="wd" id="wd-pn" href="#day-pn" style="--dc:var(--d-pn)"><div class="wd-h">Пн</div><div class="wd-sub">Чтение + Сенсорика</div><span class="chip tr-read">📚 Чтение</span><span class="chip tr-play">🧩 Сенсорика</span></a>
+    <a class="wd" id="wd-vt" href="#day-vt" style="--dc:var(--d-vt)"><div class="wd-h">Вт</div><div class="wd-sub">Английский + Стихи</div><span class="chip tr-eng">🇬🇧 Ms Rachel</span><span class="chip tr-poem">🎵 Потешка</span></a>
+    <a class="wd" id="wd-sr" href="#day-sr" style="--dc:var(--d-sr)"><div class="wd-h">Ср</div><div class="wd-sub">Чтение + Музыка</div><span class="chip tr-read">📚 Сутеев</span><span class="chip tr-play">🎶 Железновы</span></a>
+    <a class="wd" id="wd-ch" href="#day-ch" style="--dc:var(--d-ch)"><div class="wd-h">Чт</div><div class="wd-sub">Стихи + Английский</div><span class="chip tr-poem">🎵 Стихи</span><span class="chip tr-eng">🇬🇧 Поём сами</span></a>
+    <a class="wd" id="wd-pt" href="#day-pt" style="--dc:var(--d-pt)"><div class="wd-h">Пт</div><div class="wd-sub">Чтение + Ролевая</div><span class="chip tr-read">📚 Чуковский</span><span class="chip tr-play">🧸 Ролевая</span></a>
+    <a class="wd" id="wd-sb" href="#day-sb" style="--dc:var(--d-sb)"><div class="wd-h">Сб</div><div class="wd-sub">Творчество + Песенки</div><span class="chip tr-art">🎨 Лепка</span><span class="chip tr-eng">📺 Песенки</span></a>
+    <a class="wd" id="wd-vs" href="#day-vs" style="--dc:var(--d-vs)"><div class="wd-h">Вс</div><div class="wd-sub">Книги + Моторика</div><span class="chip tr-read">📚 Книжный час</span><span class="chip tr-play">🤸 Прогулка</span></a>
+  </div>
+
+  <div class="controls">
+    <button class="btn" onclick="setAll(true)">Развернуть всё</button>
+    <button class="btn" onclick="setAll(false)">Свернуть всё</button>
+    <button class="btn" onclick="goToday()">↓ К сегодня</button>
+  </div>
+
+  <!-- ПОДРОБНЫЕ КАРТОЧКИ ДНЕЙ. КАК ДОБАВИТЬ АКТИВНОСТЬ: скопируй <div class="act">...</div>.
+       Таймер: у .clock задай style="--p:ПРОЦЕНТ; --ring:var(--t-ТРЕК)". Цвет дня — --dc у <details>. -->
+
+  <!-- ПОНЕДЕЛЬНИК -->
+  <details class="day" id="day-pn" style="--dc:var(--d-pn)" data-name="Понедельник">
+    <summary><span class="pin"></span>Понедельник <span class="daysub">Чтение + Сенсорика</span><span class="chev">▶</span></summary>
+    <div class="inner">
+      <div class="act">
+        <div class="h"><span class="track tr-read">Чтение</span><span class="name">«Игрушки» А. Барто</span><span class="clock" style="--p:60%; --ring:var(--t-read)"><b>7–10</b><i>мин</i></span></div>
+        <p>Читай 2–3 коротких стиха из цикла («Мишка», «Бычок», «Лошадка», «Зайка»), показывая игрушку. Голосом выделяй ритм. В конце строки делай паузу — дай Мире договорить знакомое слово.</p>
+        <p class="meta"><b>Ресурсы:</b> книга «Агния Барто. Игрушки» (Эксмо, ISBN 978-5-699-66089-6); тексты и аудио — <a href="https://deti-online.com" target="_blank" rel="noopener">deti-online.com</a>.</p>
+      </div>
+      <div class="act">
+        <div class="h"><span class="track tr-play">Сенсорика</span><span class="name">Сенсорная коробка</span><span class="clock" style="--p:70%; --ring:var(--t-play)"><b>10</b><i>мин</i></span></div>
+        <p>Таз/контейнер с крупой (гречка, фасоль) + ложки, стаканчики, мелкие игрушки. Пересыпаем, прячем и ищем игрушки, всё комментируем вслух. Постели клеёнку.</p>
+        <p class="meta"><b>Ресурсы:</b> идеи — <a href="https://grow-clever.com" target="_blank" rel="noopener">grow-clever.com</a>, mchildren.ru.</p>
+        <div class="alt"><b>Вариация — «сухой бассейн»:</b> в глубокой миске фасоль/горох, прячем фигурки, ищем на ощупь, потом сортируем двумя пальцами (пинцетный захват) в разные ёмкости.</div>
+      </div>
+      <div class="why">💡 <b>Зачем:</b> пик накопления словаря; сенсорика развивает мелкую моторику и готовит руку и речь.</div>
+    </div>
+  </details>
+
+  <!-- ВТОРНИК -->
+  <details class="day" id="day-vt" style="--dc:var(--d-vt)" data-name="Вторник">
+    <summary><span class="pin"></span>Вторник <span class="daysub">Английский + Стихи</span><span class="chev">▶</span></summary>
+    <div class="inner">
+      <div class="act">
+        <div class="h"><span class="track tr-eng">Английский</span><span class="name">Ms Rachel «Songs for Littles»</span><span class="screen-badge">ЭКРАН</span><span class="clock" style="--p:85%; --ring:var(--t-eng)"><b>10–15</b><i>мин</i></span></div>
+        <p>Смотрите вместе <b>короткий сегмент</b> (не весь часовой выпуск!). Любимые песни — «Wheels on the Bus», «Old McDonald». <b>Главное: участвуй в паузах сам.</b> Когда Ms Rachel спрашивает «What's this?» — отвечай вместе с Мирой, повторяй слово, показывай жесты.</p>
+        <p class="meta"><b>Ресурсы:</b> <a href="https://www.msrachel.com/" target="_blank" rel="noopener">msrachel.com</a> · <a href="https://www.youtube.com/@msrachel/videos" target="_blank" rel="noopener">YouTube @msrachel</a> · запасное — <a href="https://www.youtube.com/user/SuperSimpleSongs" target="_blank" rel="noopener">Super Simple Songs</a>.</p>
+        <div class="noscreen"><b>Без экрана:</b> спойте «Wheels on the Bus» / «Old McDonald» сами, показывая движения руками.</div>
+      </div>
+      <div class="act">
+        <div class="h"><span class="track tr-poem">Стихи / речь</span><span class="name">Пальчиковая «Сорока-ворона»</span><span class="clock" style="--p:35%; --ring:var(--t-poem)"><b>5</b><i>мин</i></span></div>
+        <p>Води пальцем по ладошке, перебирай пальчики под потешку. Повторяй одну и ту же ежедневно всю неделю — повтор это и есть закрепление.</p>
+        <p class="meta"><b>Ресурсы:</b> тексты — pravmir.ru, ladushki.ru.</p>
+        <div class="alt"><b>Вариация:</b> «Пахнет варежка лошадкой» М. Яснова — надень варежку как лошадку, читай с паузами в конце строк. Текст — <a href="https://nukadeti.ru/stihi/mikhail-yasnov" target="_blank" rel="noopener">nukadeti.ru</a>.</div>
+      </div>
+      <div class="why">💡 <b>Зачем:</b> английский входит через песни и со-просмотр; пальчиковые игры будят речевые зоны мозга.</div>
+    </div>
+  </details>
+
+  <!-- СРЕДА -->
+  <details class="day" id="day-sr" style="--dc:var(--d-sr)" data-name="Среда">
+    <summary><span class="pin"></span>Среда <span class="daysub">Чтение + Музыка и движение</span><span class="chev">▶</span></summary>
+    <div class="inner">
+      <div class="act">
+        <div class="h"><span class="track tr-read">Чтение</span><span class="name">Сказка В. Сутеева</span><span class="clock" style="--p:60%; --ring:var(--t-read)"><b>7–10</b><i>мин</i></span></div>
+        <p>Читай короткую сказку с картинками («Цыплёнок и Утёнок», «Кто сказал „мяу“?», «Под грибом»), обсуждай: «кто это? что делает?». Поощряй звукоподражание.</p>
+        <p class="meta"><b>Ресурсы:</b> В. Сутеев «Сказки и картинки»; либо сборник «Сказки для чтения малышам от 2 до 3 лет» (изд. «Малыш», ISBN 978-5-17-096092-7).</p>
+      </div>
+      <div class="act">
+        <div class="h"><span class="track tr-play">Музыка</span><span class="name">Движение с Железновыми</span><span class="clock" style="--p:55%; --ring:var(--t-play)"><b>8</b><i>мин</i></span></div>
+        <p>Под аудио делайте зарядку и подражательные движения: «как ходит мишка», «как скачет лошадка». Снимает напряжение, развивает крупную моторику и чувство ритма.</p>
+        <p class="meta"><b>Ресурсы:</b> «Музыка с мамой» С. и Е. Железновых — на YouTube ищи «Музыка с мамой Весёлые пальчики».</p>
+      </div>
+      <div class="why">💡 <b>Зачем:</b> простой сюжет и звукоподражания точно по возрасту; музыка снимает напряжение и держит ритм.</div>
+    </div>
+  </details>
+
+  <!-- ЧЕТВЕРГ -->
+  <details class="day" id="day-ch" style="--dc:var(--d-ch)" data-name="Четверг">
+    <summary><span class="pin"></span>Четверг <span class="daysub">Стихи + Английский без экрана</span><span class="chev">▶</span></summary>
+    <div class="inner">
+      <div class="act">
+        <div class="h"><span class="track tr-poem">Стихи / речь</span><span class="name">Заучивание через «договаривание»</span><span class="clock" style="--p:45%; --ring:var(--t-poem)"><b>5–7</b><i>мин</i></span></div>
+        <p>Возьми ОДНО короткое стихотворение (например, «Мишка» Барто), читай, оставляя Мире договаривать последнее слово в строке. Без давления — мягкий путь к запоминанию.</p>
+        <p class="meta"><b>Ресурсы:</b> аудио стихов Барто — <a href="https://deti-online.com" target="_blank" rel="noopener">deti-online.com</a>.</p>
+      </div>
+      <div class="act">
+        <div class="h"><span class="track tr-eng">Английский</span><span class="name">Поём песни Ms Rachel сами</span><span class="clock" style="--p:45%; --ring:var(--t-eng)"><b>5–7</b><i>мин</i></span></div>
+        <p>Спойте 1–2 знакомые песни вживую («Old McDonald», «The Wheels on the Bus»), разыгрывая: «как делает корова? — moo!», крутим руками «колёса». Можно включить только аудио фоном и подпевать.</p>
+        <p class="meta"><b>Ресурсы:</b> аудио Ms Rachel и Super Simple Songs (Spotify, YouTube Music).</p>
+        <div class="noscreen"><b>Зачем без экрана:</b> это «transfer of learning» — перенос слов из видео в живую речь. По ВОЗ/AAP приоритетный формат.</div>
+      </div>
+      <div class="why">💡 <b>Зачем:</b> «договаривание» — память без принуждения; пение переносит английский из экрана в живую речь.</div>
+    </div>
+  </details>
+
+  <!-- ПЯТНИЦА -->
+  <details class="day" id="day-pt" style="--dc:var(--d-pt)" data-name="Пятница">
+    <summary><span class="pin"></span>Пятница <span class="daysub">Чтение + Ролевая игра</span><span class="chev">▶</span></summary>
+    <div class="inner">
+      <div class="act">
+        <div class="h"><span class="track tr-read">Чтение</span><span class="name">К. Чуковский</span><span class="clock" style="--p:60%; --ring:var(--t-read)"><b>7–10</b><i>мин</i></span></div>
+        <p>Читай короткую сказку в стихах. Начни с самых коротких: «Муха-Цокотуха» (~3–4 мин), «Мойдодыр», «Айболит». Ритм важнее понимания сюжета.</p>
+        <p class="meta"><b>Ресурсы:</b> Чуковский с илл. Сутеева или Бордюга/Трепенок; аудио — <a href="https://deti-online.com" target="_blank" rel="noopener">deti-online.com</a>.</p>
+      </div>
+      <div class="act">
+        <div class="h"><span class="track tr-play">Игра</span><span class="name">Ролевая игра</span><span class="clock" style="--p:70%; --ring:var(--t-play)"><b>10</b><i>мин</i></span></div>
+        <p>«Покормить» куклу/мишку, «полечить», «уложить спать». Следуй за сюжетом Миры — символическая игра это ведущая деятельность возраста.</p>
+        <p class="meta"><b>Ресурсы:</b> обычные игрушки дома.</p>
+        <div class="alt"><b>Вариация — цепочка укладывания:</b> «кормим» медведя → «купаем» → надеваем воображаемую пижаму → укрываем тканью → поём колыбельную.</div>
+        <div class="alt"><b>Вариация — «Ёжик с прищепками»:</b> на картонный силуэт ёжика крепим прищепки-«иголки» под ритмичный стих. Тема упрямства — «Карлхен упрямится» (Р. С. Бернер, Мелик-Пашаев).</div>
+      </div>
+      <div class="why">💡 <b>Зачем:</b> ритм Чуковского обогащает речь; ролевая игра развивает воображение и эмоциональный интеллект.</div>
+    </div>
+  </details>
+
+  <!-- СУББОТА -->
+  <details class="day" id="day-sb" style="--dc:var(--d-sb)" data-name="Суббота">
+    <summary><span class="pin"></span>Суббота <span class="daysub">Творчество + Видео-песенки</span><span class="chev">▶</span></summary>
+    <div class="inner">
+      <div class="act">
+        <div class="h"><span class="track tr-art">Творчество</span><span class="name">Лепка или пальчиковые краски</span><span class="clock" style="--p:70%; --ring:var(--t-art)"><b>10</b><i>мин</i></span></div>
+        <p>Мнём тесто/пластилин, катаем колбаски и шарики, сплющиваем «блинчики»; или рисуем пальчиковыми красками. Важен процесс, не результат — вместо оценки скажи «расскажи мне про это».</p>
+        <p class="meta"><b>Ресурсы:</b> Play-Doh или солёное тесто (мука + соль + крахмал + кипяток); пальчиковые краски (Гамма «Малыш» / Crayola Washable).</p>
+      </div>
+      <div class="act">
+        <div class="h"><span class="track tr-eng">Песенки</span><span class="name">Русский ИЛИ английский (по желанию)</span><span class="screen-badge">ЭКРАН</span><span class="clock" style="--p:55%; --ring:var(--t-eng)"><b>5–10</b><i>мин</i></span></div>
+        <p>Чередуй по неделям: «Синий трактор» / «Кукутики» (русский) ИЛИ короткий сегмент Ms Rachel (английский). Смотрите и танцуйте вместе. Это даёт английскому <b>третий «выход» в неделю</b>.</p>
+        <p class="meta"><b>Ресурсы:</b> YouTube «Синий трактор», «Кукутики», <a href="https://www.youtube.com/@msrachel/videos" target="_blank" rel="noopener">Ms Rachel</a>.</p>
+        <div class="noscreen"><b>Без экрана:</b> потанцуйте под аудио без видео.</div>
+        <div class="alt"><b>Вариация (английский + сенсорика):</b> чаепитие с реальной водой — переливаем из чайника в чашки, озвучивай: «Pour some tea. Drink it. Yummy!».</div>
+      </div>
+      <div class="why">💡 <b>Зачем:</b> творчество = «я воздействую на мир», основа инициативы; плюс третий выход английского.</div>
+    </div>
+  </details>
+
+  <!-- ВОСКРЕСЕНЬЕ -->
+  <details class="day" id="day-vs" style="--dc:var(--d-vs)" data-name="Воскресенье">
+    <summary><span class="pin"></span>Воскресенье <span class="daysub">Книжный час + Крупная моторика</span><span class="chev">▶</span></summary>
+    <div class="inner">
+      <div class="act">
+        <div class="h"><span class="track tr-read">Чтение</span><span class="name">«Книжный час» — свободный выбор</span><span class="clock" style="--p:70%; --ring:var(--t-read)"><b>10</b><i>мин</i></span></div>
+        <p>Мира сама выбирает книгу (можно одну и ту же много раз — это норма). Виммельбух — рассматриваем и называем предметы: «Где у мышонка хвост?».</p>
+        <p class="meta"><b>Ресурсы:</b> виммельбухи серия «Городок» (изд. «Самокат»); Дж. Дональдсон «Груффало», «Улитка и кит» (изд. «Машины творения»).</p>
+      </div>
+      <div class="act">
+        <div class="h"><span class="track tr-play">Моторика</span><span class="name">Подвижная игра / прогулка</span><span class="clock" style="--p:85%; --ring:var(--t-play)"><b>10–15</b><i>мин</i></span></div>
+        <p>Мяч, догонялки, ходьба по бордюру за руку, прыжки. На улице — потрогать листья, песок, воду. Движение в этом возрасте, по ВОЗ, — приоритет.</p>
+        <p class="meta"><b>Ресурсы:</b> двор, площадка, мяч.</p>
+        <div class="alt"><b>Вариация — «Танцуем-стоп»:</b> полоса препятствий: перешагиваем «ручейки» (верёвки), прыгаем по «кочкам» (подушкам); музыка останавливается — замираем.</div>
+      </div>
+      <div class="why">💡 <b>Зачем:</b> свободный выбор книги растит любовь к чтению; движение и ходьба — приоритет ВОЗ до 5 лет.</div>
+    </div>
+  </details>
+
+  <!-- ================= РИТУАЛЫ ================= -->
+  <h2 class="section" id="ritualy"><span class="dot">🔁</span> Ежедневные ритуалы</h2>
+  <p class="lead">Делаются <b>каждый день</b>, вне зависимости от расписания. Это каркас системы.</p>
+  <div class="ritual">
+    <h3>🌅 Утро — короткая песенка или пальчиковая игра</h3>
+    <p>2–5 минут. Пальчиковые игры Железновых или любая знакомая потешка. Тёплый старт дня и контакт.</p>
+  </div>
+  <div class="ritual">
+    <h3>🌙 Вечер — чтение перед сном</h3>
+    <p>10–15 минут, одна книга, приглушённый свет. Затем тихие колыбельные. <b>Сам факт ежедневного чтения — главный показатель, что система работает.</b></p>
+    <p class="meta"><b>Аудио:</b> плейлисты «Колыбельные песни» — <a href="https://music.yandex.ru/playlists/c7563eda-5275-696c-acad-01dad8d1f6bd" target="_blank" rel="noopener">Яндекс Музыка</a>.</p>
+  </div>
+
+  <!-- ================= СТИХИ ================= -->
+  <h2 class="section" id="stihi"><span class="dot">📖</span> Ротация стихов — 8 недель</h2>
+  <p class="lead">По одному стиху в неделю. Не «учить сидя», а повторять в моменте. Родитель начинает строчку — Мира заканчивает.</p>
+  <!-- КАК ОТМЕТИТЬ ТЕКУЩУЮ НЕДЕЛЮ: добавь class="cur" к нужному <tr>, напр. <tr class="cur"> -->
+  <table class="poems">
+    <tr><td class="wk">Неделя 1</td><td>А. Барто — «Мячик»</td></tr>
+    <tr><td class="wk">Неделя 2</td><td>А. Барто — «Мишка»</td></tr>
+    <tr><td class="wk">Неделя 3</td><td>А. Барто — «Бычок»</td></tr>
+    <tr><td class="wk">Неделя 4</td><td>Потешка — «Сорока-ворона»</td></tr>
+    <tr><td class="wk">Неделя 5</td><td>С. Маршак — «Сказка о глупом мышонке» (отрывок)</td></tr>
+    <tr><td class="wk">Неделя 6</td><td>А. Барто — «Лошадка»</td></tr>
+    <tr><td class="wk">Неделя 7</td><td>К. Чуковский — «Муха-Цокотуха» (короткая)</td></tr>
+    <tr><td class="wk">Неделя 8</td><td>М. Яснов — «Пахнет варежка лошадкой»</td></tr>
+  </table>
+
+  <!-- ================= ЭКРАН ================= -->
+  <h2 class="section" id="ekran"><span class="dot">📺</span> Экранное время</h2>
+  <p class="lead">Лимит ВОЗ/AAP для 2–3 лет: <b>не более 1 часа в день, меньше — лучше.</b> Главная угроза — «видеодефицит» (до 3 лет ребёнок плохо переносит экранный образ в реальность).</p>
+  <div class="triad">
+    <div class="tcard bad"><div class="tlbl"><span class="dotc"></span>Пассивно в одиночку</div><p>Блокирует речь, вытесняет активность, рушит сон. <b>Исключаем.</b></p></div>
+    <div class="tcard warn"><div class="tlbl"><span class="dotc"></span>Фоном включённый ТВ</div><p>Перегружает нервную систему шумом. <b>Минимизируем.</b></p></div>
+    <div class="tcard good"><div class="tlbl"><span class="dotc"></span>Со-просмотр (co-viewing)</div><p>Взрослый рядом: комментирует, ставит на паузу, выводит слова в жизнь. <b>Единственный допустимый формат.</b></p></div>
+  </div>
+  <div class="note">Всё видео в плане помечено <span class="screen-badge">ЭКРАН</span> и имеет неэкранную альтернативу. «Английские» минуты пусть по большей части <b>заменяют</b> пассивный просмотр со-просмотром, а не добавляются к экрану.</div>
+
+  <!-- ================= БИБЛИОТЕКА ================= -->
+  <h2 class="section" id="biblioteka"><span class="dot">📚</span> Библиотека ресурсов</h2>
+  <p class="lead">Если ссылка не открывается — ищи по точному названию в YouTube, Лабиринте, OZON или магазине приложений.</p>
+  <!-- КАК ДОБАВИТЬ РЕСУРС: внутри нужного <ul class="clean"> скопируй <li>...</li> и поменяй текст/ссылку -->
+
+  <details class="res"><summary>📕 Книги — русский<span class="chev">▶</span></summary>
+    <div class="inner"><ul class="clean">
+      <li><b>Агния Барто, «Игрушки»</b> (цикл) — короткие стихи для заучивания.</li>
+      <li><b>Корней Чуковский</b> — «Муха-Цокотуха», «Мойдодыр», «Айболит», «Телефон».</li>
+      <li><b>В. Сутеев, «Сказки и картинки»</b> — «Под грибом», «Кто сказал „мяу“?», «Цыплёнок и Утёнок».</li>
+      <li><b>С. Маршак</b> — «Сказка о глупом мышонке», «Где обедал, воробей?», «Весёлый счёт».</li>
+      <li><b>Сборник «Сказки для чтения малышам от 2 до 3 лет»</b> («Малыш», ISBN 978-5-17-096092-7).</li>
+      <li><b>Джулия Дональдсон</b> — «Груффало», «Улитка и кит» (изд. «Машины творения»).</li>
+      <li><b>Виммельбухи</b> — серия «Городок» (изд. «Самокат»).</li>
+      <li><b>Аксель Шеффлер, «Чик и Брики»</b> (Clever) — короткие истории на понятных конфликтах.</li>
+      <li><b>Ротраут С. Бернер, «Карлхен»</b> (Мелик-Пашаев) — про кризис и сепарацию.</li>
+      <li><b>Алексей Лаптев, «Пик, Пак, Пок»</b> (Мелик-Пашаев) — классика иллюстрации.</li>
+      <li><b>Михаил Яснов</b> — звукопись и языковая игра («Пахнет варежка лошадкой»).</li>
+      <li><b>Вадим Левин, «Глупая лошадь»</b> — британский нонсенс, юмор.</li>
+    </ul><p class="meta"><b>Где купить:</b> <a href="https://www.labirint.ru" target="_blank" rel="noopener">Лабиринт</a>, <a href="https://www.ozon.ru" target="_blank" rel="noopener">OZON</a>, «Читай-город», Wildberries.</p></div>
+  </details>
+
+  <details class="res"><summary>📗 Книги — английский<span class="chev">▶</span></summary>
+    <div class="inner"><ul class="clean">
+      <li><b>"Brown Bear, Brown Bear"</b> — Eric Carle (ритм + повтор).</li>
+      <li><b>"Dear Zoo"</b> — Rod Campbell (створки, звуки животных).</li>
+      <li><b>"The Very Hungry Caterpillar"</b> — Eric Carle (дырочки, счёт, дни недели).</li>
+    </ul><p class="meta">Стратегия: не переводить, просто читать и быть рядом — метод погружения.</p></div>
+  </details>
+
+  <details class="res"><summary>🎧 Аудио (приоритет над видео)<span class="chev">▶</span></summary>
+    <div class="inner"><ul class="clean">
+      <li><a href="https://deti-online.com" target="_blank" rel="noopener">deti-online.com</a> — аудиосказки Чуковского, аудио стихи Барто, сказки для малышей.</li>
+      <li><b>Железновы «Музыка с мамой»</b> — пальчиковые игры, потешки, зарядка (YouTube).</li>
+      <li><a href="https://nukadeti.ru" target="_blank" rel="noopener">nukadeti.ru</a> — аудиосказки и стихи (в т.ч. М. Яснов).</li>
+      <li><b>Аудио Ms Rachel / Super Simple Songs</b> — Spotify, YouTube Music (без экрана).</li>
+      <li><a href="https://music.yandex.ru/playlists/c7563eda-5275-696c-acad-01dad8d1f6bd" target="_blank" rel="noopener">Яндекс Музыка — «Колыбельные»</a> — для вечера.</li>
+      <li><b>«Гусьгусь»</b> (Arzamas) — <a href="https://arzamas.academy/kids" target="_blank" rel="noopener">arzamas.academy/kids</a>: детские подкасты и стихи.</li>
+    </ul></div>
+  </details>
+
+  <details class="res"><summary>📺 Видео-каналы <span class="screen-badge" style="margin-left:6px">ЭКРАН</span><span class="chev">▶</span></summary>
+    <div class="inner"><div class="note"><b>Только совместно</b>, с участием в паузах, сегментами 10–15 мин. Лимит ≤1 ч/день, меньше — лучше.</div><ul class="clean">
+      <li><b>Ms Rachel / «Songs for Littles»</b> (англ., <a href="https://www.msrachel.com/" target="_blank" rel="noopener">msrachel.com</a>) — <b>главный английский ресурс</b>, заточен под запуск речи.</li>
+      <li><b>Super Simple Songs</b> (англ., <a href="https://www.youtube.com/user/SuperSimpleSongs" target="_blank" rel="noopener">YouTube</a>) — запасной, замедленный темп для TPR.</li>
+      <li><b>«Синий трактор»</b> (рус., 1–5 лет).</li>
+      <li><b>«Кукутики»</b> (рус., 0–5 лет).</li>
+    </ul></div>
+  </details>
+
+  <details class="res"><summary>📱 Приложения<span class="chev">▶</span></summary>
+    <div class="inner"><ul class="clean">
+      <li><b>«Привет, логопед! Запуск речи»</b> — тренажёр запуска речи, от 1,5 лет.</li>
+      <li><b>«Говори легко: домашний логопед»</b> — бесплатно, RuStore.</li>
+      <li><b>«Сказбука»</b> (Яндекс) — 3+, в 2,5 года дозированно (5–7 мин) с родителем.</li>
+    </ul><p class="meta">Приложения — дополнение, а не замена живого общения.</p></div>
+  </details>
+
+  <details class="res"><summary>🧸 Игрушки, развивайки, DIY<span class="chev">▶</span></summary>
+    <div class="inner"><ul class="clean">
+      <li><b>Сенсорные коробки</b> — крупа + ложки + мелкие игрушки.</li>
+      <li><b>Сухой бассейн</b> — миска с фасолью + фигурки, сортировка пинцетным захватом.</li>
+      <li><b>Пальчиковые игры / потешки</b> — pravmir.ru, ladushki.ru.</li>
+      <li><b>Монтессори дома</b> — прищепки, пересыпание, сортировки.</li>
+      <li><b>«Ёжик с прищепками»</b> (DIY) — картонный силуэт + прищепки.</li>
+      <li><b>Лепка</b> — Play-Doh / солёное тесто; <b>пальчиковые краски</b>.</li>
+      <li><b>Сортер</b> — Melissa &amp; Doug / Plan Toys; <b>пазлы</b> Larsen (4–6 эл.); <b>шнуровка</b> Goki.</li>
+      <li><b>Конструктор</b> — LEGO DUPLO (10913); Magformers (My First).</li>
+    </ul></div>
+  </details>
+
+  <!-- ================= ЗОЛОТЫЕ ПРАВИЛА ================= -->
+  <h2 class="section" id="pravila"><span class="dot">⭐</span> Золотые правила</h2>
+  <div class="rules">
+    <div class="principle"><div class="n">1</div><div><p><b>Игра — главное.</b> Никаких «уроков», карточек, проверок и оценок. Только игра и совместность.</p></div></div>
+    <div class="principle"><div class="n">2</div><div><p><b>Внимание — 5–10 минут</b> на активность. Не растягивать. Все активности короткие.</p></div></div>
+    <div class="principle"><div class="n">3</div><div><p><b>Повторение — это польза, не скука.</b> Одни и те же книги/стихи всю неделю — норма. Идём за «любимым».</p></div></div>
+    <div class="principle"><div class="n">4</div><div><p><b>Без давления.</b> Следуй за интересом Миры; мягко сворачивай, если не идёт. Пропущенный день не ломает систему.</p></div></div>
+    <div class="principle"><div class="n">5</div><div><p><b>Экран — минимум и только совместно.</b> Со-просмотр, участие в паузах, перенос слов в жизнь.</p></div></div>
+    <div class="principle"><div class="n">6</div><div><p><b>Обучение — через подражание и эмоцию.</b> Ребёнок копирует взрослого; тёплый контакт важнее «правильности».</p></div></div>
+  </div>
+
+  <!-- ================= ПРОГРЕСС ================= -->
+  <h2 class="section" id="progress"><span class="dot">📈</span> Прогресс — без тестов и оценок</h2>
+  <p class="lead">Стандартизированные тесты и вопросы «какого это цвета?» исключены — они поднимают кортизол. Только наблюдение в игре.</p>
+  <div class="ritual">
+    <p>① <b>«Любимое»-ритуал.</b> Замечай, какой стих / песенку / книгу Мира просит повторять. Рост «любимого» и попытки договаривать строчки = прогресс речи и памяти.</p>
+    <p>② <b>Дневник новых слов (раз в неделю).</b> Новые слова и фразы из 2–3 слов — <b>в общий Google-док с женой</b>.</p>
+    <p>③ <b>Эволюция игры.</b> От однотипных действий → к цепочкам и предметам-заместителям (кормит куклу «кашей» из кубика).</p>
+    <p>④ <b>Перенос на себя.</b> Мира ссылается на героев («я плачу, как Чик») и принимает успокаивающий ритуал.</p>
+    <p>⑤ <b>Английский на понимание.</b> Реагирует действием на «Where is the ball?» без перевода.</p>
+    <p class="meta" style="margin-bottom:0">📝 <b>Журнал прогресса (общий с женой):</b> <a href="#" onclick="alert('Вставь сюда ссылку на Google-док: открой index.html, найди id=&quot;progress&quot; и замени href=&quot;#&quot; на ссылку.'); return false;">вставить ссылку на Google-док →</a></p>
+  </div>
+
+  <!-- ================= ВНЕДРЕНИЕ ================= -->
+  <h2 class="section" id="vnedrenie"><span class="dot">🚀</span> Как внедрять поэтапно</h2>
+  <details class="sec"><summary>Неделя 1–2 — только 2 ритуала<span class="chev">▶</span></summary>
+    <div class="inner"><p class="meta">Введи лишь утреннюю песенку/пальчиковую игру и чтение перед сном. Не гонись за всем планом сразу.</p></div></details>
+  <details class="sec"><summary>Неделя 3–4 — +1 из «Игры» и «Английского»<span class="chev">▶</span></summary>
+    <div class="inner"><p class="meta">Добавь по одной активности. Ms Rachel дочке уже нравится — используй как ядро английского, держи экран в день ~1 час, заменяй пассив со-просмотром. Часть минут — без экрана, пением.</p></div></details>
+  <details class="sec"><summary>С месяца 2 — полный шаблон Пн–Вс<span class="chev">▶</span></summary>
+    <div class="inner"><p class="meta">Выходи на полное расписание, заменяя надоевшее, сохраняя 1–2 «любимых» повтора.</p></div></details>
+  <details class="sec"><summary>Усложнение — куда расти<span class="chev">▶</span></summary>
+    <div class="inner"><p class="meta">Удлиняй стихи (с 2 строк до 4), добавляй 2-шаговые инструкции, переходи от «договаривания» к пересказу; в английском — от пения к называнию предметов («Where is the cat?»).</p></div></details>
+  <details class="sec"><summary>Пороги для изменений<span class="chev">▶</span></summary>
+    <div class="inner"><p class="meta">Если активность вызывает протест 2–3 раза — сворачивай и пробуй через неделю. Если к 3 годам речь только отдельными словами без фраз из 2–3 слов — к логопеду/неврологу.</p></div></details>
+
+  <!-- ================= ОГОВОРКИ ================= -->
+  <h2 class="section" id="ogovorki"><span class="dot">ℹ️</span> Важные оговорки</h2>
+  <div class="note"><b>«После трёх уже поздно» — мотивирует, но научно спорно.</b> Развитие эффективно продолжается и после трёх. Не воспринимай как давление — вы ничего не упустили.</div>
+  <div class="note"><b>AAP, январь 2026 — новая редакция политики по медиа.</b> Акцент смещён с жёстких лимитов времени на качество контента и контекст. Базовый ориентир «минимум экрана + только совместно» в силе; ВОЗ-2019 актуален.</div>
+  <div class="note"><b>Данные о словарном запасе расходятся</b> (от ~450 до ~1000+ слов к 2,5–3 годам). Ориентируйся на динамику, а не на цифру.</div>
+
+  <footer>
+    Сведено из отчётов · исходники в папке <code>source-reports/</code><br>
+    Материал информационный; за медицинскими советами — к специалисту.
+  </footer>
+
+</div>
+
+<script>
+  var dayMap = {0:'vs',1:'pn',2:'vt',3:'sr',4:'ch',5:'pt',6:'sb'};
+  function setAll(open){ document.querySelectorAll('details').forEach(function(d){ d.open = open; }); }
+  function highlightToday(){
+    var id = dayMap[new Date().getDay()];
+    var el = document.getElementById('day-' + id);
+    if(el){
+      el.open = true; el.classList.add('today');
+      var sum = el.querySelector('summary');
+      if(sum && !sum.querySelector('.badge-today')){
+        var b = document.createElement('span'); b.className='badge-today'; b.textContent='СЕГОДНЯ';
+        sum.insertBefore(b, sum.querySelector('.chev'));
+      }
+    }
+    var wd = document.getElementById('wd-' + id); if(wd) wd.classList.add('today');
+    var pill = document.getElementById('today-pill');
+    if(pill && el) pill.textContent = 'Сегодня: ' + el.dataset.name;
+  }
+  function goToday(){
+    var id = dayMap[new Date().getDay()];
+    var el = document.getElementById('day-' + id);
+    if(el){ el.open = true; el.scrollIntoView({behavior:'smooth', block:'start'}); }
+  }
+  // печать: раскрыть только карточки дней (остальное скрыто через @media print)
+  window.addEventListener('beforeprint', function(){
+    document.querySelectorAll('details.day').forEach(function(d){ d.open = true; });
+  });
+  // клик по дню в недельной сетке → открыть подробную карточку дня и прокрутить к ней
+  document.querySelectorAll('.wd').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var el = document.getElementById(this.getAttribute('href').slice(1));
+      if(el){ el.open = true; el.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+  highlightToday();
+</script>
+
+</body>
+</html>
